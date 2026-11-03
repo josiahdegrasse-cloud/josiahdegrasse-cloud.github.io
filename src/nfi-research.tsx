@@ -10,7 +10,6 @@ export function NfiResearch() {
       <h2 id="rag-testing-heading">Better answers start before the prompt.</h2>
       <p>Testing exposed scrambled PDF reading order and incorrect section labels. I directed fixes to extraction, headings and table handling, then compared recursive and semantic chunking. In a single-paper pilot, recursive retrieval ranked evidence better on several measures; semantic retrieval covered slightly more.</p>
       <p className="nfi-evaluation-method">Single-paper research pilot · 18 answerable questions · assistant-checked labels awaiting human review. Retrieval coverage is not answer accuracy.</p>
-      <details className="nfi-research-details"><summary>Inspect the retrieval pipeline, benchmark and sources</summary>
       <div className="nfi-research-flow" aria-label="Evidence pipeline">
         {["Read the PDF in order", "Preserve sections + pages", "Retrieve prose + tables", "Measure evidence coverage"].map((step, i) => <div key={step}><span>0{i + 1}</span><strong>{step}</strong></div>)}
       </div>
@@ -32,7 +31,6 @@ export function NfiResearch() {
       <div className="nfi-evaluation-scope"><strong>One paper, with explicit limits.</strong><p>24 assistant-checked questions: 18 answerable and 6 unsupported controls. Human label review is pending. This run measures retrieval, not refusal or answer accuracy. It uses a local index; the production database was not accessed. Earlier-run deltas are withheld because labels or metric definitions changed.</p></div>
       <details className="nfi-research-details"><summary>A separate evidence-search service</summary><p>I also directed an AI-assisted workbook-to-RAG implementation that preserves findings, caveats and source links across 1,264 evidence rows in 69 sections. REST and MCP interfaces support search, evidence dossiers and verification queues. Optional generated answers are withheld when citations are missing or unknown.</p><p>On its separate 30-query, section-labelled regression set, recorded hit@1 was 90% and hit@5 was 100%. These corpus-derived checks measure relevant-section retrieval, not scientific correctness. The documented suite contains 98 tests; live paid generation and downloaded dense embeddings were not tested in that revision.</p></details>
       <div className="nfi-evaluation-links"><a className="text-link" href={evidence("rag-benchmark.txt")}>Read the retrieval benchmark <ArrowUpRight size={18}/></a><a className="text-link" href={evidence("rag-case-study.txt")}>Read the parser decisions <ArrowUpRight size={18}/></a></div>
-      </details>
     </section>
 
     <section className="implementation-note nfi-evaluation" id="model-training" aria-labelledby="model-training-heading">
