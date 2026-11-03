@@ -87,3 +87,6 @@ No product source edits, real account connections, generated UI, retouching, or 
 - Latest classifier: 24/27 nested product-held-out predictions, same 27-product development study; baseline 14/27. No external validation or production model deployment claimed. AI-assisted ownership is explicit.
 - `public/images/nfi/cheddar-benchmark-report.jpg`: unedited 1280×720 browser capture of the actual local `cheddar-results/report.html`, 3 November 2026. An earlier, separate 30-sample chemistry experiment; not the latest classifier.
 - `public/nfi-research/`: copied text research reports and a selected metrics JSON from recorded outputs. No company records, source PDFs, credentials or participant data included.
+
+## NFI workflow exploration board
+- `nfi-workflow-explorations.png`: AI-generated conceptual reconstruction created November 2026, 1536×1024. Compares study-first and decision-first alternatives using current product concepts. Not an original historical wireframe or evidence of user testing; disclosure appears in the image and caption.

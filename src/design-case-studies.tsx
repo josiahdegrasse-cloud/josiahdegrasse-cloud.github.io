@@ -464,17 +464,22 @@ export function NfiCaseStudy() {
         <CaseSection
           id="exploration"
           number="06"
-          label="Early exploration"
-          title="The path to the interface matters, too."
+          label="Workflow exploration"
+          title="Two ways into the same decision."
         >
           <p>
-            The final screens show the product’s structure. The original
-            sketches and alternate flows are needed to show how that structure
-            developed.
+            A study-first workflow begins with structured collection and moves
+            toward evidence review. A decision-first workflow starts with a
+            product question and identifies the evidence still needed. This
+            newly created wireframe board illustrates both paths using the
+            current product’s concepts.
           </p>
-          <AssetPlaceholder
-            name="NFI early wireframes and alternate flows"
-            note="Add original, dated exploration artifacts. No reconstructed sketches are presented as historical process."
+          <ImageFigure
+            src={sitePath("/images/nfi/nfi-workflow-explorations.png")}
+            alt="Conceptual NFI wireframes comparing a study-first path—study setup, evidence comparison and decision review—with a decision-first path—decision brief, study planning and report review."
+            caption="AI-generated conceptual reconstruction · November 2026. Illustrative workflow alternatives, not original early sketches or evidence of historical design testing."
+            width={1536}
+            height={1024}
           />
         </CaseSection>
         <section id="decisions" className="decisions-section">
