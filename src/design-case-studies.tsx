@@ -461,30 +461,9 @@ export function NfiCaseStudy() {
             The answer-review pipeline rejects missing or stale reviews; no measured
             hallucination rate is claimed yet.</p>
         </section>
-        <CaseSection
-          id="exploration"
-          number="06"
-          label="Workflow exploration"
-          title="Two ways into the same decision."
-        >
-          <p>
-            A study-first workflow begins with structured collection and moves
-            toward evidence review. A decision-first workflow starts with a
-            product question and identifies the evidence still needed. This
-            newly created wireframe board illustrates both paths using the
-            current product’s concepts.
-          </p>
-          <ImageFigure
-            src={sitePath("/images/nfi/nfi-workflow-explorations.png")}
-            alt="Conceptual NFI wireframes comparing a study-first path—study setup, evidence comparison and decision review—with a decision-first path—decision brief, study planning and report review."
-            caption="AI-generated conceptual reconstruction · November 2026. Illustrative workflow alternatives, not original early sketches or evidence of historical design testing."
-            width={1536}
-            height={1024}
-          />
-        </CaseSection>
         <section id="decisions" className="decisions-section">
           <div className="case-section-label">
-            <span>07</span>
+            <span>06</span>
             <p>Key interaction decisions</p>
           </div>
           <div className="decision-heading">
@@ -535,7 +514,7 @@ export function NfiCaseStudy() {
         />
         <CaseSection
           id="human-control"
-          number="08"
+          number="07"
           label="AI + human control"
           title="The model helps. The person owns the call."
         >
@@ -574,7 +553,7 @@ export function NfiCaseStudy() {
         />
         <CaseSection
           id="testing"
-          number="09"
+          number="08"
           label="Testing & validation"
           title="Completion is a starting point."
         >
@@ -599,7 +578,7 @@ export function NfiCaseStudy() {
         </CaseSection>
         <CaseSection
           id="before-after"
-          number="10"
+          number="09"
           label="Before / after"
           title="Show the change, not just the finish."
         >
@@ -616,7 +595,7 @@ export function NfiCaseStudy() {
         </CaseSection>
         <CaseSection
           id="outcome"
-          number="11"
+          number="10"
           label="Final experience"
           title="One connected lab-to-decision journey."
         >
@@ -647,7 +626,7 @@ export function NfiCaseStudy() {
         </CaseSection>
         <CaseSection
           id="reflection"
-          number="12"
+          number="11"
           label="What I learned"
           title="Clarity is part of the decision system."
         >
