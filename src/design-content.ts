@@ -27,8 +27,8 @@ export const selectedWork = [
     description:
       "Food scientists need to connect sensory tests, research, and consumer feedback before deciding what to develop next. I design the workspace that brings that evidence into a reviewable product decision.",
     image: "/images/nfi/nfi-signin-supplied.png",
-    contribution: "Product workflows, evidence presentation, AI review patterns, and retrieval evaluation.",
-    status: "Ongoing product work. The application is shown with synthetic data; the retrieval pilot is documented separately.",
+    contribution: "Product workflows, RAG testing, and AI-assisted sensory-model training and evaluation.",
+    status: "Deployed application with demonstration data; separate RAG pilots and exploratory model benchmarks, updated November 2026.",
     alt: "NFI’s sign-in screen introducing the sensory intelligence platform and its evidence-to-decision workflow.",
   },
   {

@@ -1,3 +1,4 @@
+import { NfiResearch } from "./nfi-research";
 import { sitePath } from "./site-path";
 import { ProductWalkthrough } from "./product-walkthrough";
 import { redHatProject } from "./design-content";
@@ -134,7 +135,8 @@ export function NfiCaseStudy() {
         items={[
           ["context", "Context"],
           ["walkthrough", "Walkthrough"],
-          ["evaluation", "RAG evaluation"],
+          ["rag-testing", "RAG testing"],
+          ["model-training", "Model training"],
           ["decisions", "Design"],
           ["testing", "Testing"],
           ["reflection", "Reflection"],
@@ -170,7 +172,7 @@ export function NfiCaseStudy() {
             ],
             [
               "My contribution",
-              "I structure the path from results to decisions, design evidence and review interfaces, and evaluate retrieval on a separate public-abstract pilot.",
+              "I design evidence-to-decision workflows and direct AI-assisted retrieval testing, sensory-model training and reproducible evaluation.",
             ],
             [
               "Current state",
@@ -415,6 +417,7 @@ export function NfiCaseStudy() {
             Explore the implementation <ArrowUpRight size={18} />
           </a>
         </section>
+        <NfiResearch />
         <section className="implementation-note nfi-evaluation" id="evaluation" aria-labelledby="evaluation-heading">
           <p className="eyebrow">Engineering evidence · September 2026</p>
           <h2 id="evaluation-heading">Making retrieval measurable.</h2>

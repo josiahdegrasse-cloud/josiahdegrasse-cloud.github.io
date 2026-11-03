@@ -1,0 +1,24 @@
+# Continued training results — 3 November 2026
+
+No new compatible observations were acquired: the dataset still contains 27 products. A newly identified 28-Cheddar study is a promising acquisition lead, not an admitted extension. Its Table S2, measurement compatibility, labels and overlap with the existing study remain unverified. See [acquisition and evaluation protocol](EXPANSION_PROTOCOL.md).
+
+## Nested evaluation
+
+| Metric | Original fixed penalty | Nested penalty selection | Baseline |
+|---|---:|---:|---:|
+| Correct products | 23/27 | 24/27 | 14/27 |
+| Accuracy | 85.2% | 88.9% | 51.9% |
+| Balanced accuracy | 79.4% | 84.9% | 33.3% |
+| Macro F1 | 0.824 | 0.856 | 0.228 |
+| Log loss | 0.391 | 0.281 | 1.106 |
+| Brier sum | 0.206 | 0.162 | 0.663 |
+
+The outer test product was excluded from both hyperparameter selection and standardisation. Each outer fold tuned lambda over 0.01, 0.1 and 1.0 using inner product-held-out log loss. Every fold selected 0.01; full-development selection also chose 0.01. No wider grid was tried after these results. The original data, model, protocol and results were preserved.
+
+Class-specific correct predictions are 5/7 Dislike, 14/14 General and 5/6 Favorite. Misclassified products: C12, C17, C21. Thus accuracy improved by one product, not by an independently verified population effect. This is further development on the same study after examining the earlier result. It does not resolve the limited sample size or establish external validity.
+
+Two additional tests passed: equivalence to the original solver at lambda=0.1, and outer-fold tuning invariance when its held-out outcome and features are changed. The original three benchmark tests also remain applicable. Result JSON records all outer predictions, inner losses, candidate refit and provenance hashes.
+
+## Next data dependency
+
+Retrieve the numerical sensory supplement and methods for [Xu et al., Food Bioscience 2026](https://doi.org/10.1016/j.fbio.2026.109031), then verify original sample identities/batches against our existing source. Same authors and funding make overlap a question to investigate, not proof of duplication. Until that check, neither a total of 55 independent cheeses nor improved external performance can be claimed. No contact was made with authors and no app scoring was changed.

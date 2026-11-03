@@ -81,3 +81,9 @@ Selected existing, unchanged product captures for clearer project storytelling: 
 - `headtap-recommendations-fresh.jpg`: fresh, unchanged 1440×1000 viewport from the current local HeadTap app in Demo Mode. New York, Any time, 25 miles, Any price, A bit of both, Soonest first. Shows two familiar artists and the explicitly fictional Neon Current example, with explanations and save controls. Homepage supporting screen and case detail.
 
 No product source edits, real account connections, generated UI, retouching, or remote data writes. Unselected capture drafts were removed. These placements supersede the earlier cover choices above.
+
+## November 2026 NFI research update
+- Added RAG parser/chunking pilot and Cheddar aroma classifier to the NFI case study; source: New Food Innovation local research workspace, parser-v3 outputs and cheddar-aroma original/continued reports.
+- Latest classifier: 24/27 nested product-held-out predictions, same 27-product development study; baseline 14/27. No external validation or production model deployment claimed. AI-assisted ownership is explicit.
+- `public/images/nfi/cheddar-benchmark-report.jpg`: unedited 1280×720 browser capture of the actual local `cheddar-results/report.html`, 3 November 2026. An earlier, separate 30-sample chemistry experiment; not the latest classifier.
+- `public/nfi-research/`: copied text research reports and a selected metrics JSON from recorded outputs. No company records, source PDFs, credentials or participant data included.

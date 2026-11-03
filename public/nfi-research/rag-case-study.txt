@@ -1,0 +1,71 @@
+# Fixing the layer before RAG
+
+*A single-paper retrieval case study on why preserving PDF reading order and document structure mattered more than a more complex chunking algorithm.*
+
+## Overview
+
+I built this evidence pipeline for a sensory-science platform used to connect scientific literature with product-development work. A food team comparing a base formulation with a spin-off—such as a standard sauce and a higher-protein version—needs the system to retrieve the right method, result, limitation, and source before an AI report can make a useful comparison.
+
+I originally set up this pilot to compare recursive and semantic chunking. The evaluation showed that chunking was not the largest problem. The layout extraction path could scramble the reading order, and loose heading rules were attaching incorrect section labels to the text. Once malformed text reaches an embedding model, a better chunker cannot reliably recover the paper's original structure.
+
+## The failure
+
+The test document was a 15-page, two-column sensory-science paper. Layout extraction could place the left and right columns on the same line, merging unrelated sentences. A generic title-case rule also treated author and journal text as headings while missing real numbered sections such as `3.2.2. Questionnaire`.
+
+That error spread beyond display text. Headings become metadata on parent passages and child chunks, so one false heading can mislabel following passages until another valid heading is detected and reduce retrieval precision.
+
+## What I changed
+
+```text
+PDF → reading-order extraction → margin cleanup → structural headings
+    ├→ page-bounded parents → child chunks
+    └→ caption-aware tables/figures → additive artifact chunks
+        → local embeddings → guarded hybrid retrieval
+        → evidence-unit evaluation
+```
+
+I made content-stream extraction the primary path, removed repeated headers, footers, and verified page-number sequences, and replaced capitalization-based heading guesses with a stateful scientific-outline parser. It recognizes known scientific sections and coherent numbered outlines, rejects journal metadata, captions, URLs, table-like rows, and impossible outline jumps, and carries section context across pages.
+
+The parser now creates breadcrumbs such as `3. Materials and methods > 3.2. Consumer test > 3.2.2. Questionnaire`. A conservative geometry fallback only changes the reading order when page geometry, anchor order, and token coverage agree; ambiguous pages keep their complete content-stream text and are flagged for review. Files with PDF content are also detected from their signature when the filename has no `.pdf` extension.
+
+I added a separate artifact path instead of rechunking the prose. It found 7 tables and 6 figures, preserved original line order, repeated captions and early table headers when a long table split, and withheld caption-only tables from numeric evidence. In this benchmark, a table result can enter the top five only when the question has quantitative or comparison intent, at least two normalized query-term keys overlap, and its cosine similarity is at least the weakest of the five prose results.
+
+In this run, 15 pages used content-stream text, 0 required geometry reordering, and 0 used layout because standard extraction was empty. The current document scored **100/100 (high)** on the parser's deterministic extraction-quality heuristic. That score checks missing text, fallback and ambiguous page counts, and encoding noise; it does not measure scientific validity or every kind of PDF damage.
+
+## How I evaluated it
+
+I evaluated one manually inspected paper with a 24-question, assistant-checked dataset; human review of the labels is still pending. The retrieval table covers 18 answerable questions across direct, contextual, and multi-paragraph retrieval. The remaining 6 unsupported questions are controls for answer and refusal testing; this retrieval-only run does not score abstention. Child-level Recall@5 remains the historical comparison metric. Because generation expands each retrieved child to its stored parent passage, I also report answer-context evidence Recall@5, which was 0.723 for recursive retrieval. The production database and index were never opened or modified.
+
+| Metric | Original pipeline | Current pipeline (parser + table channel) | Absolute change |
+|---|---:|---:|---:|
+| Recall@5 | — | 0.653 | — |
+| Precision@5 | — | 0.233 | — |
+| MRR | — | 0.599 | — |
+| nDCG@5 | — | 0.583 | — |
+
+Earlier-run deltas are withheld because the document, evidence labels, or metric definition changed; comparing those scores directly would be misleading.
+
+Against an assistant-checked **41-heading** reference (human review pending), the parser reached **1.000 precision** and **1.000 recall**. The extracted sequence and matched page locations agreed with that reference. None of the 6 known negatives were promoted to structural headings.
+
+The benchmark's guarded table channel raised recursive child Recall@5 from 0.653 to 0.653. It promoted a table artifact for 2 questions, improved recall for no questions, and caused 0 per-question recall losses.
+
+## The engineering decision
+
+Child-level results were mixed by metric: recursive was higher on Precision@5, MRR, nDCG@5; semantic was higher on Recall@5. Recall@5 was 0.653 recursive versus 0.662 semantic, and nDCG@5 was 0.583 versus 0.540.
+Recursive retrieval kept its 103 canonical prose chunks unchanged and added 16 artifact chunks, embedding 119 texts in 0.780 seconds after extraction. Semantic chunking required 643 embedding texts in 3.875 seconds.
+After retrieved children were expanded to their stored parent passages, semantic was higher: recursive 0.723 versus semantic 0.751. This context-level result is reported separately from child ranking quality.
+
+## Safety and verification
+
+The parser has focused tests for reading order, blank and malformed pages, margin cleanup, outline transitions, reference-section exits, line-anchored caption detection, artifact boundaries, guarded artifact promotion, extensionless PDFs, and conservative fallback behavior. For manifest-managed corpora, the index fingerprint changes when extraction semantics change and forces documents to rebuild instead of silently mixing parser versions.
+
+## What remains
+
+The result is a strong single-document pilot, not a final production claim. Six table bodies were recoverable from native text; Table 4 and the visual marks inside figures still need confidence-gated visual extraction and human review. Unfamiliar unnumbered headings need typography evidence, and the evaluation should expand to 10–20 representative papers with at least 50 questions, including cross-document synthesis. The next product layer is to carry these extraction diagnostics into report review so a low-quality source cannot quietly become a confident product recommendation.
+
+## Reproducibility
+
+- Parser commit: `855702ed0ec2d0c73385e24e9201cef8ac568869`
+- [Technical benchmark](report.md)
+- [Raw evaluation results](results.json)
+

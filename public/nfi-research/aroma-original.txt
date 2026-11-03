@@ -1,0 +1,46 @@
+# Cheddar aroma preference model
+
+## Outcome
+
+A reproducible research model now predicts published Cheddar product-preference categories from six measured aroma attributes. The task was narrowed with user authorisation on 3 November 2026 so it fits accessible evidence. This is a practical modelling task rather than a claim of a perfect dataset.
+
+| Metric | Logistic regression | Training-fold class-prior baseline |
+|---|---:|---:|
+| Correct held-out products | 23 / 27 | 14 / 27 |
+| Accuracy | 85.2% | 51.9% |
+| Balanced accuracy | 79.4% | 33.3% |
+| Macro F1 | 0.824 | 0.228 |
+| Log loss (lower better) | 0.391 | 1.106 |
+| Multiclass Brier sum (lower better) | 0.206 | 0.663 |
+
+These are our leave-one-product-out results, not the source paper's reported accuracy. One rounded sensory profile per cheese; every holdout is absent from both fitting and standardisation. A fixed penalty was documented before execution. There was no tuning against the held-out results. Three tests passed: data/labels/probabilities, finite-difference gradient verification, and held-out outcome exclusion plus training-only standardisation.
+
+## What changed
+
+- Category: Cheddar within the source study, rather than cheese generally.
+- Inputs: Fruity, Nutty, Acidity aroma, Caramel, Milky and Rancid panel means, replacing the requirement for saltiness and hardness.
+- Target: published product-level Dislike / General / Favorite, replacing individual 1–9 liking and the provisional >=7 liked label.
+- Intended use: prioritise further sensory investigation once externally validated; no causal recipe-change instructions.
+- Existing collection templates and company app are unchanged because the new model has a different input contract and lacks external validation.
+
+The source's intensity anchors are 0, 5 (reference intensity), and 9; keep these distinct from consumer liking. Product-class probabilities are not percentages of people expected to like a product. No invented liking scores, threshold remapping or scale conversions were performed.
+
+## Evidence and limitations
+
+Source: Wang et al., [Quantitative descriptive analysis and electronic nose combined with machine learning methods to quickly predict consumer preference for Cheddar cheese](https://doi.org/10.3168/jds.2025-27504), Table 3, CC BY 4.0. `data.json` is a manual transcription of published numeric means; significance letters omitted. Labels were cross-checked with the previously downloaded original supplement S2. No instrument predictors enter this model.
+
+Only 27 products (7 Dislike, 14 General, 6 Favorite), with consumer evidence from 152 young adults aged 20–25 in China. Performance within this study does not establish generalisation to other markets, age groups, cheese varieties or future batches. The source shares one study and consumer population across products. The rounded means and absence of assessor-level uncertainty are further limits. Leave-one-out folds overlap; do not treat them as 27 independent trials for a simple confidence interval or significance claim.
+
+Class-specific correct predictions: Dislike 5/7, General 14/14, Favorite 4/6. The four errors concern C12, C13, C17 and C21 (see saved predictions for their categories). No independent evaluation, production deployment, recipe optimisation or company impact is claimed.
+
+## Reproduce and next stage
+
+Using the existing research Python dependencies, run `python cheddar-aroma/experiment.py` from the parent research folder. Outputs refuse to overwrite the existing results directory. Run `python cheddar-aroma/test_experiment.py` for validation. The saved result includes class order, per-fold training IDs, probabilities, fitted research parameters, dependency versions and data/code/protocol hashes.
+
+Before app integration: reproduce the source's aroma measurement definitions, collect or obtain independently evaluated Cheddar profiles with compatible preference outcomes, freeze the model, and evaluate on those new products. A future UI must collect the six intensities and clearly label this research scope; existing saltiness/hardness fields cannot be passed to it. Do not search new penalties on these results and present that as untouched validation.
+
+Portfolio wording: “Built and evaluated an exploratory Cheddar aroma preference classifier using published sensory data. Implemented product-held-out evaluation, training-only preprocessing and baseline comparisons; achieved 23/27 correct classifications versus 14/27 for the baseline within one 27-product study. Documented provenance and limits; no external validation or production deployment claimed.”
+
+## Continued training update
+
+[The nested training follow-up](CONTINUED_RESULTS.md) achieved 24/27 correct classifications on the same 27-product development dataset. No new products have been added. The earlier fixed-penalty results above remain the original benchmark, not superseded historical measurements.

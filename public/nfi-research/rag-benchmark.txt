@@ -1,0 +1,98 @@
+# Recursive vs. semantic chunking: single-document pilot
+
+Run: `20261103T174824Z`  
+Source: Sensory characterisation and consumer acceptance of plant-based cheese alternatives – A Swiss perspective  
+Dataset: 24 assistant-checked questions (18 answerable, 6 unanswerable; human label review pending)
+
+## Scope and decision boundary
+
+This is a controlled pilot on one 15-page paper. It can expose parsing and chunk-boundary problems and compare within-document retrieval. It cannot test cross-document retrieval or justify a production migration by itself. The production index and database were not opened or modified.
+
+## Current architecture
+
+The dashboard queues private literature uploads for a separate Python RAG service. That service uses pypdf content-stream extraction, repeated-margin cleanup, high-precision heading breadcrumbs, page-bounded parent passages, 1,100-character child chunks with 180-character overlap, and additive caption-aware table and figure evidence. Local all-MiniLM-L6-v2 embeddings feed hybrid vector plus lexical retrieval. PostgreSQL stores chunk text, metadata, parent lineage, a generated tsvector, and an HNSW cosine index. Index settings are fingerprinted, so extraction or chunking changes trigger a rebuild for manifest-managed corpora. This evaluation uses an exact-cosine/BM25 in-memory index and retains top-five chunks; it intentionally omits production governance ranking, distance cutoffs, and one-result-per-document deduplication because those would collapse a one-document chunk benchmark to one result.
+
+## Document extraction audit
+
+- The PDF is born digital and 15 of 15 pages yielded text.
+- The extraction-quality heuristic scored 100/100 (high). This is a deterministic review signal, not a calibrated probability.
+- Geometry analysis found 10 high-confidence two-column pages. It reordered 0 and retained content-stream text on the rest because their order was already correct.
+- Against an assistant-checked 41-heading reference (human review pending), precision was 1.000 and recall was 1.000. All matched page locations agreed, the full sequence matched, and 0 known metadata, caption, or prose negatives were promoted.
+- The supplied file has no `.pdf` extension. Direct ingestion now recognizes its `%PDF-` signature and records the source normally.
+- Caption parsing found 7 tables and 6 figures without changing canonical prose chunks. 7 visual artifacts remain marked for review; only native-text table artifacts enter this benchmark retrieval channel.
+
+## Configurations
+
+| Setting | Recursive baseline | Semantic experiment |
+|---|---:|---:|
+| Child chunk target | 1,100 characters | 450–1400 characters |
+| Overlap | 180 characters | Up to 180 characters at a sentence boundary |
+| Parent passages | 3,600 characters, page bounded | Same production parents |
+| Break rule | sentence/semicolon/space near fixed boundary | adjacent-sentence cosine transition |
+| Semantic threshold | n/a | 0.2226 (bottom 25% of adjacent similarities) |
+| Embedding model | all-MiniLM-L6-v2, 384d | same |
+| Retrieval | exact cosine + BM25 RRF, top 5 | same |
+| Artifact evidence | one guarded table result when intent, term overlap, and similarity gates pass | same |
+
+## Retrieval results
+
+Answerable questions only; Recall@5 measures coverage of labeled evidence units in child chunks. Precision@5 is chunk-level relevance. nDCG@5 gives gain for each newly covered evidence unit and no additional gain for repeated coverage. Because generation expands a child to its stored parent, answer-context Recall@5 is reported separately and does not replace the historical child metric.
+
+| Metric | Recursive | Semantic |
+|---|---:|---:|
+| Recall@5 | 0.653 | 0.662 |
+| Precision@5 | 0.233 | 0.211 |
+| MRR | 0.599 | 0.539 |
+| nDCG@5 | 0.583 | 0.540 |
+| Answer-context evidence Recall@5 | 0.723 | 0.751 |
+
+After retrieved children were expanded to their stored parent passages, semantic was higher: recursive 0.723 versus semantic 0.751. This context-level result is reported separately from child ranking quality.
+
+The guarded table channel raised recursive child Recall@5 from 0.653 to 0.653. It promoted a table artifact for 2 questions, improved recall for no questions, and caused 0 per-question recall losses.
+
+### By question category
+
+| Category | Variant | Recall@5 | Precision@5 | MRR | nDCG@5 |
+|---|---|---:|---:|---:|---:|
+| direct_factual | Recursive | 0.778 | 0.233 | 0.639 | 0.649 |
+| direct_factual | Semantic | 0.833 | 0.233 | 0.542 | 0.615 |
+| contextual | Recursive | 0.750 | 0.233 | 0.750 | 0.731 |
+| contextual | Semantic | 0.750 | 0.233 | 0.667 | 0.656 |
+| multi_paragraph | Recursive | 0.431 | 0.233 | 0.408 | 0.370 |
+| multi_paragraph | Semantic | 0.403 | 0.167 | 0.408 | 0.349 |
+
+## Performance and cost
+
+| Metric | Recursive | Semantic |
+|---|---:|---:|
+| Canonical prose chunks | 103 | 113 |
+| Additive artifact chunks | 16 | 16 |
+| Total chunks | 119 | 129 |
+| Average child size | 907.0 chars | 784.7 chars |
+| Chunking time | 0.002 s | 3.170 s |
+| Total embedding texts | 119 | 643 |
+| Ingestion time after extraction | 0.780 s | 3.875 s |
+| Mean retrieval latency | 1.164 ms | 1.141 ms |
+| Embedding API cost | $0 (local) | $0 (local) |
+
+## Where each approach won
+
+Semantic had higher combined Recall@5/MRR on: M01.
+Recursive had higher combined Recall@5/MRR on: F02, F03, C01, M03.
+Neither approach retrieved every labeled evidence unit for: F01, C03, C05, M01, M02, M03, M05, M06.
+
+## Weaknesses identified
+
+1. The extraction score is a deterministic triage heuristic. It still needs calibration against a representative reviewed corpus.
+2. Ambiguous column order deliberately keeps complete content-stream text and requires review rather than risking a destructive reorder.
+3. Unfamiliar unnumbered headings need typography evidence because capitalization alone is too noisy.
+4. Native text recovered six table bodies, but Table 4 and the visual marks inside figures still need a confidence-gated visual extraction and human review path.
+5. Semantic chunking adds a full sentence-embedding pass during ingestion.
+6. A single paper cannot evaluate source diversity, document-level ranking, or cross-document synthesis.
+
+## Recommendation
+
+The pilot result is **no clear winner** on retrieval recall, but it is not enough evidence to change production. Keep the current recursive chunker and guarded native-table channel, validate both on 10–20 representative papers with 50 questions including 10 cross-document questions, and add reviewed visual extraction for artifacts whose cells or marks are absent from native PDF text. Adopt semantic chunking only if that larger held-out run improves evidence-unit Recall@5 and answer quality without an unacceptable ingestion increase.
+
+The raw JSON includes every retrieved chunk, evidence match, score, latency, configuration, and extraction diagnostic for audit.
+

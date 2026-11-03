@@ -1,0 +1,92 @@
+{
+  "timestamp_utc": "2026-11-03T16:31:36.428391+00:00",
+  "training_products": 27,
+  "new_products_added": 0,
+  "classes": [
+    "Dislike",
+    "General",
+    "Favorite"
+  ],
+  "features": [
+    "Fruity",
+    "Nutty",
+    "Acidity",
+    "Caramel",
+    "Milky",
+    "Rancid"
+  ],
+  "summary": {
+    "nested_model": {
+      "log_loss": 0.28109977873134295,
+      "brier_sum": 0.16238612647280726,
+      "accuracy": 0.8888888888888888,
+      "balanced_accuracy": 0.8492063492063493,
+      "macro_f1": 0.8560271146478043,
+      "confusion_actual_rows_predicted_columns": [
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          1,
+          0,
+          5
+        ]
+      ]
+    },
+    "original_fixed_model": {
+      "log_loss": 0.3911850395140904,
+      "brier_sum": 0.20602482106193415,
+      "accuracy": 0.8518518518518519,
+      "balanced_accuracy": 0.7936507936507936,
+      "macro_f1": 0.8241521918941274,
+      "confusion_actual_rows_predicted_columns": [
+        [
+          5,
+          2,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          1,
+          1,
+          4
+        ]
+      ]
+    },
+    "baseline": {
+      "log_loss": 1.1059396949228706,
+      "brier_sum": 0.662721893491124,
+      "accuracy": 0.5185185185185185,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.22764227642276424,
+      "confusion_actual_rows_predicted_columns": [
+        [
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ]
+      ]
+    }
+  }
+}
