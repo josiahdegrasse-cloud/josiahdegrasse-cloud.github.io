@@ -9,7 +9,6 @@ import {
   ImageFigure,
   Metadata,
   ProcessFlow,
-  AssetPlaceholder,
   NextProject,
   ArrowUpRight,
   ArrowLeft,
@@ -138,7 +137,6 @@ export function NfiCaseStudy() {
           ["rag-testing", "RAG testing"],
           ["model-training", "Model training"],
           ["decisions", "Design"],
-          ["testing", "Testing"],
           ["reflection", "Reflection"],
         ]}
       />
@@ -552,50 +550,8 @@ export function NfiCaseStudy() {
           caption="A real approval boundary in the synthetic demo: incomplete reviews and demonstration evidence prevent release. This screen is not a client report."
         />
         <CaseSection
-          id="testing"
-          number="08"
-          label="Testing & validation"
-          title="Completion is a starting point."
-        >
-          <p>
-            Usability testing reached 100% task completion, as confirmed for
-            this portfolio. The useful next layer is the observation behind that
-            result: where people hesitated, what needed explanation, and what
-            changed afterward.
-          </p>
-          <div className="research-note">
-            <strong>Study documentation pending</strong>
-            <p>
-              Participant count, task protocol, and the improvement log are
-              still needed to put this result in context. It is not a claim
-              about every user or every workflow.
-            </p>
-          </div>
-          <AssetPlaceholder
-            name="NFI usability findings and changes"
-            note="Add the actual task list, participant count, observations, and resulting revisions."
-          />
-        </CaseSection>
-        <CaseSection
-          id="before-after"
-          number="09"
-          label="Before / after"
-          title="Show the change, not just the finish."
-        >
-          <div className="before-after">
-            <AssetPlaceholder
-              name="NFI earlier interface"
-              note="Original screenshot with date and task context."
-            />
-            <AssetPlaceholder
-              name="NFI revised version of the same screen"
-              note="Use a matched screen and annotate the actual design change."
-            />
-          </div>
-        </CaseSection>
-        <CaseSection
           id="outcome"
-          number="10"
+          number="08"
           label="Final experience"
           title="One connected lab-to-decision journey."
         >
@@ -626,7 +582,7 @@ export function NfiCaseStudy() {
         </CaseSection>
         <CaseSection
           id="reflection"
-          number="11"
+          number="09"
           label="What I learned"
           title="Clarity is part of the decision system."
         >
