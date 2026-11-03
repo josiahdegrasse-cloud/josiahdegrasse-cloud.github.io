@@ -136,8 +136,7 @@ export function NfiCaseStudy() {
           ["walkthrough", "Walkthrough"],
           ["rag-testing", "RAG testing"],
           ["model-training", "Model training"],
-          ["decisions", "Design"],
-          ["reflection", "Reflection"],
+                    ["reflection", "Reflection"],
         ]}
       />
       <article className="container case-study">
@@ -170,22 +169,13 @@ export function NfiCaseStudy() {
             ],
             [
               "My contribution",
-              "I design evidence-to-decision workflows and direct AI-assisted retrieval testing, sensory-model training and reproducible evaluation.",
+              "I design the product workflows and review interfaces, frame the research questions, and direct implementation and evaluation with AI coding tools.",
             ],
             [
               "Current state",
-              "Ongoing product work. The screens below show the actual application with demonstration data.",
+              "The application is deployed; screenshots use demonstration data. RAG and prediction experiments are research prototypes, not validated production scoring.",
             ],
           ]}
-        />
-        <ImageFigure
-          priority
-          theme="green"
-          src={sitePath("/images/nfi/nfi-signin-supplied.png")}
-          width={2630}
-          height={1550}
-          alt="NFI’s workspace sign-in page introducing the sensory intelligence platform."
-          caption="The Sensory Platform’s entry point. Original screenshot supplied by Josiah; workflow and sensory evidence appear in the screen tour below."
         />
         <CaseSection
           id="context"
@@ -224,6 +214,8 @@ export function NfiCaseStudy() {
             this case study.
           </p>
         </CaseSection>
+        <ProductWalkthrough />
+        <details className="nfi-supporting-details"><summary>Explore roles and the evidence workflow</summary>
         <CaseSection
           id="people"
           number="02"
@@ -311,7 +303,8 @@ export function NfiCaseStudy() {
           alt="The live NFI project overview, with stage progress, current position, evidence coverage and a next action."
           caption="Captured from the live synthetic demo. A project path connects stage status with the next action."
         />
-        <ProductWalkthrough />
+        </details>
+        <details className="nfi-supporting-details"><summary>Design principles and technical architecture</summary>
         <CaseSection
           id="principles"
           number="04"
@@ -415,7 +408,9 @@ export function NfiCaseStudy() {
             Explore the implementation <ArrowUpRight size={18} />
           </a>
         </section>
+        </details>
         <NfiResearch />
+        <details className="nfi-supporting-details"><summary>Earlier RAG benchmark · September 2026</summary>
         <section className="implementation-note nfi-evaluation" id="evaluation" aria-labelledby="evaluation-heading">
           <p className="eyebrow">Engineering evidence · September 2026</p>
           <h2 id="evaluation-heading">Making retrieval measurable.</h2>
@@ -459,6 +454,8 @@ export function NfiCaseStudy() {
             The answer-review pipeline rejects missing or stale reviews; no measured
             hallucination rate is claimed yet.</p>
         </section>
+        </details>
+        <details className="nfi-supporting-details"><summary>Interaction decisions and human-review controls</summary>
         <section id="decisions" className="decisions-section">
           <div className="case-section-label">
             <span>06</span>
@@ -549,18 +546,18 @@ export function NfiCaseStudy() {
           alt="The live report review screen showing review status, disabled approval and the reasons release is blocked."
           caption="A real approval boundary in the synthetic demo: incomplete reviews and demonstration evidence prevent release. This screen is not a client report."
         />
+        </details>
         <CaseSection
           id="outcome"
-          number="08"
+          number="02"
           label="Final experience"
           title="One connected lab-to-decision journey."
         >
           <p>
-            The deployed platform brings imports, studies, insights, confirmed
-            decisions, concept validation, and reports into a traceable
-            workspace. My contribution centers on the Human Factors framing,
-            workflow design, interface, and reviewable AI experience, using AI
-            development tools to turn ideas into working prototypes.
+            The deployed workspace connects collection, comparison, decisions and
+            report review. The research work adds measurable retrieval tests and
+            an exploratory preference classifier. The next milestone is expert-reviewed
+            retrieval labels and independent model validation before changing app scoring.
           </p>
           <div className="case-links">
             <a
@@ -582,7 +579,7 @@ export function NfiCaseStudy() {
         </CaseSection>
         <CaseSection
           id="reflection"
-          number="09"
+          number="03"
           label="What I learned"
           title="Clarity is part of the decision system."
         >
