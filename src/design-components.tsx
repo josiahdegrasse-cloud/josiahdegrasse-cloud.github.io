@@ -61,14 +61,14 @@ export function Navigation({ page = "work" }: { page?: string }) {
               href={sitePath("/resume")}
               aria-current={page === "resume" ? "page" : undefined}
             >
-              Résumé <ArrowUpRight size={14} />
+              Résumé
             </a>
             <a
               className="nav-contact"
               href="#contact"
               onClick={() => setOpen(false)}
             >
-              Let’s talk <ArrowUpRight size={16} />
+              Let’s talk
             </a>
           </nav>
         </div>

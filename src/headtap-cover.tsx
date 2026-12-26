@@ -4,10 +4,6 @@ import "./headtap.css";
 export function HeadTapCover() {
   return (
     <div className="headtap-cover">
-      <div className="headtap-cover-top">
-        <span>HeadTap / Live music discovery</span>
-        <span>Independent product</span>
-      </div>
       <div className="project-screen-pair">
         <img
           className="project-screen-primary"
@@ -28,9 +24,6 @@ export function HeadTapCover() {
           decoding="async"
         />
       </div>
-      <span className="headtap-cover-open" aria-hidden="true">
-        ↗
-      </span>
     </div>
   );
 }

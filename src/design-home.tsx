@@ -1,68 +1,71 @@
 import { sitePath } from "./site-path";
-import { Layout, ArrowUpRight, ArrowDown } from "./design-components";
+import { Layout, ArrowUpRight } from "./design-components";
 import { selectedWork, secondaryWork, redHatProject } from "./design-content";
 import { ObjectGallery } from "./design-objects";
 import { HeadTapCover } from "./headtap-cover";
 import "./home.css";
+import { useState } from "react";
+import { LayoutGrid, List } from "lucide-react";
+
+// A static loft of elliptical sections around a three-lobed curve.
+function LoopStudy() {
+  const rings = Array.from({ length: 128 }, (_, i) => {
+    const t = i * Math.PI / 64;
+    const radius = 119 + 41 * Math.cos(3*t);
+    const x = 248 + radius * Math.cos(2*t);
+    const y = 210 + radius * Math.sin(2*t);
+    const depth = Math.sin(3*t);
+    return {x, y, depth, angle: 2*t*180/Math.PI + 35*Math.cos(3*t)};
+  });
+  return <svg className="loop-study" viewBox="0 0 520 430" aria-hidden="true">
+    <g transform="translate(12 0) rotate(-18 248 210)" stroke="#cd490e" strokeWidth="1.6">
+      {rings.sort((a,b)=>a.depth-b.depth).map(({x,y,depth,angle},i) =>
+        <ellipse key={i} cx={x} cy={y} rx={61+depth*6} ry={24+13*Math.cos(angle*Math.PI/60)}
+          transform={`rotate(${angle} ${x} ${y})`} fill="#ffecd7" fillOpacity=".21" />)}
+    </g>
+  </svg>;
+}
 
 export function DesignHome() {
+  const [list, setList] = useState(false);
   return (
     <Layout>
       <div className="container portfolio-home">
         <section className="home-intro" aria-labelledby="home-title">
-          <p className="eyebrow">Josiah deGrasse / AI Engineer</p>
-          <div className="home-intro-body">
-            <h1 id="home-title">
-              I design & build
-              <br />
-              <span>AI products.</span>
-            </h1>
-            <div className="home-intro-copy">
-              <p>
-                Currently building research tools at New Food Innovation. Human
-                Factors Engineering, Tufts.
-              </p>
-              <a className="text-link" href="#work">
-                Selected work <ArrowDown size={18} />
-              </a>
+          <div>
+            <p className="eyebrow">AI engineering &amp; human factors</p>
+            <h1 id="home-title">I design &amp; build<br/><em>AI products.</em></h1>
+            <p className="intro-bio">I’m Josiah, a Tufts Human Factors graduate building research tools for food scientists at New Food Innovation.</p>
+            <div className="intro-actions">
+              <a href="#work">Explore work</a>
+              <a href="#objects-heading">Physical design</a>
             </div>
           </div>
+          <LoopStudy />
         </section>
         <section
           id="work"
-          className="featured-work"
+          className={list ? "featured-work is-list" : "featured-work"}
           aria-labelledby="selected-heading"
         >
           <div className="work-heading">
             <h2 id="selected-heading">Selected work</h2>
-            <span className="folio">2025 — 2026</span>
+            <div className="view-choice" role="group" aria-label="Project layout">
+              <button aria-pressed={!list} onClick={()=>setList(false)}><LayoutGrid size={17}/>Gallery</button>
+              <button aria-pressed={list} onClick={()=>setList(true)}><List size={18}/>List</button>
+            </div>
           </div>
           {selectedWork.map((project) => (
             <article
               className={`work-card work-card-${project.id}`}
               key={project.id}
             >
-              <header className="work-card-heading">
-                <h3>
-                  <a href={sitePath(`/work/${project.id}`)}>{project.title}</a>
-                </h3>
-                <span className="folio">
-                  {project.number} / {project.year}
-                </span>
-              </header>
-              <a
-                className="work-card-visual"
-                href={sitePath(`/work/${project.id}`)}
-                aria-label={`View ${project.title} case study`}
-              >
+              <a aria-label={`View project · ${project.title}`} className="project-link" href={sitePath(`/work/${project.id}`)}>
+              <div className="work-card-visual">
                 {project.id === "headtap" ? (
                   <HeadTapCover />
                 ) : project.image ? (
                   <div className="nfi-project-stage">
-                    <div className="stage-label">
-                      <span>NFI / Sensory Platform</span>
-                      <span>Evidence → decision</span>
-                    </div>
                     <div className="project-screen-pair">
                       <img
                         className="project-screen-primary"
@@ -83,16 +86,9 @@ export function DesignHome() {
                         decoding="async"
                       />
                     </div>
-                    <span className="stage-open" aria-hidden="true">
-                      <ArrowUpRight size={24} />
-                    </span>
                   </div>
                 ) : (
                   <div className="redhat-project-stage">
-                    <div className="stage-label">
-                      <span>Red Hat / OpenShift AI</span>
-                      <span>Tufts capstone / 2026</span>
-                    </div>
                     <img
                       src={sitePath(redHatProject.cover)}
                       alt="The team’s OpenShift AI prototype explaining an out-of-memory deployment failure through a diagnostic checklist."
@@ -101,37 +97,18 @@ export function DesignHome() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <span className="stage-open" aria-hidden="true">
-                      <ArrowUpRight size={24} />
-                    </span>
                   </div>
                 )}
-              </a>
-              <div className="work-card-details">
-                <div>
-                  <p className="work-card-category">{project.category}</p>
-                  <p className="work-card-provenance">
-                    {project.id === "headtap"
-                      ? "Working app · Sample music and concerts"
-                      : project.id === "nfi"
-                        ? "Product screens · Synthetic demo data"
-                        : "Team’s Figma Make prototype · UX design capstone"}
-                  </p>
-                </div>
-                <div className="work-card-summary">
-                  <p>{project.description}</p>
-                  <dl className="work-rundown">
-                    <div><dt>My work</dt><dd>{project.contribution}</dd></div>
-                    <div><dt>Current state</dt><dd>{project.status}</dd></div>
-                  </dl>
-                  <a
-                    className="text-link"
-                    href={sitePath(`/work/${project.id}`)}
-                  >
-                    View project <ArrowUpRight size={18} />
-                  </a>
-                </div>
               </div>
+              <div className="project-info">
+                <p className="project-meta">{project.category} · {project.year}</p>
+                <h3>{project.title}</h3>
+                <p>{project.id === "nfi" ? "Helping food scientists compare prototypes and trace decisions back to sensory data." :
+                  project.id === "red-hat" ? "A team prototype for diagnosing failed AI deployments and reviewing fixes in OpenShift." :
+                  "A concert discovery app that explains why a show fits your listening habits."}</p>
+              </div>
+              <span className="project-action">View project</span>
+              </a>
             </article>
           ))}
         </section>
