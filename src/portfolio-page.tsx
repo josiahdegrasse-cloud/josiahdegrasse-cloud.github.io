@@ -19,7 +19,7 @@ const titles: Record<string, [string, string]> = {
   ],
   "red-hat": [
     "Red Hat OpenShift AI — Making deployments easier to debug",
-    "A Tufts capstone with Red Hat: eight discovery interviews, two feedback rounds, and prototypes for diagnostics, YAML review, and editable hardware presets.",
+    "A Tufts capstone with Red Hat: ten discovery interviews, two feedback rounds, and prototypes for diagnostics, YAML review, and editable hardware presets.",
   ],
   headtap: [
     "HeadTap — Music discovery",
@@ -35,7 +35,7 @@ const titles: Record<string, [string, string]> = {
   ],
   about: [
     "About Josiah",
-    "AI Product Engineer at New Food Innovation and Human Factors Engineering graduate from Tufts University.",
+    "AI Product Engineer at New Food Innovation, LLM Expert at Frontier Design Group and Tufts Human Factors Engineering graduate.",
   ],
   resume: ["Résumé", profile.title],
   home: [

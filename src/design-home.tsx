@@ -35,7 +35,7 @@ export function DesignHome() {
           <div>
             <p className="eyebrow">AI engineering &amp; human factors</p>
             <h1 id="home-title">I design &amp; build<br/><em>AI products.</em></h1>
-            <p className="intro-bio">I’m Josiah, a Tufts Human Factors graduate building research tools for food scientists at New Food Innovation.</p>
+            <p className="intro-bio">I’m Josiah. I build research tools at New Food Innovation and test language model safety at Frontier Design Group.</p>
             <div className="intro-actions">
               <a href="#work">Explore work</a>
               <a href="#objects-heading">Physical design</a>
@@ -151,12 +151,10 @@ export function DesignHome() {
           <div>
             <h2 id="about-heading">About me</h2>
             <p>
-              I build AI products at New Food Innovation. I studied Human
-              Factors Engineering at Tufts, played lacrosse, and now coach.
+              I studied Human Factors Engineering at Tufts, played lacrosse through three national championships, and now coach.
             </p>
             <p>
-              Outside work: coffee, lacrosse, sewing, surfing/snowboarding, and
-              cheese.
+              I also sew, bake sourdough, and play backgammon.
             </p>
             <a className="text-link" href={sitePath("/about")}>
               More about me <ArrowUpRight size={18} />

@@ -169,11 +169,11 @@ export function NfiCaseStudy() {
             ],
             [
               "My contribution",
-              "I design the product workflows and review interfaces, frame the research questions, and direct implementation and evaluation with AI coding tools.",
+              "I led technical product work in Sheffield, built the decision engine and literature search, and directed AI-assisted model evaluation.",
             ],
             [
               "Current state",
-              "The application is deployed; screenshots use demonstration data. RAG and prediction experiments are research prototypes, not validated production scoring.",
+              "Two clients and a university partner use the deployed platform. Screens show demo data. The preference classifier remains experimental.",
             ],
           ]}
         />
@@ -554,8 +554,7 @@ export function NfiCaseStudy() {
           title="One connected lab-to-decision journey."
         >
           <p>
-            The deployed workspace connects collection, comparison, decisions and
-            report review. The research work adds measurable retrieval tests and
+            I shipped five improvements after task analysis and think-aloud studies with food scientists and PhD students. The platform has over 750 automated tests. The research work adds measurable retrieval tests and
             an exploratory preference classifier. The next milestone is expert-reviewed
             retrieval labels and independent model validation before changing app scoring.
           </p>
@@ -670,7 +669,7 @@ export function RedHatCaseStudy() {
           </p>
           <Metadata
             items={[
-              ["My role", "UX Designer"],
+              ["My role", "Product Designer"],
               ["Team", "5-person Tufts capstone"],
               ["When", "January — May 2026"],
               ["Tools", "Figma · Figma Make · User research"],
@@ -709,7 +708,7 @@ export function RedHatCaseStudy() {
             ],
             [
               "Research",
-              "8 discovery interviews, followed by a 4-person concept test and a 5-person stakeholder review.",
+              "10 discovery interviews, followed by a 4-person concept test and a 5-person stakeholder review.",
             ],
             [
               "Result",
@@ -740,26 +739,12 @@ export function RedHatCaseStudy() {
           id="research"
           number="02"
           label="Discovery"
-          title="Eight interviews narrowed the problem."
+          title="Ten interviews narrowed the problem."
         >
-          <div className="research-stats">
-            <div>
-              <strong>5</strong>
-              <span>Participants without RHOAI experience</span>
-            </div>
-            <div>
-              <strong>3</strong>
-              <span>Red Hat participants with RHOAI experience</span>
-            </div>
-            <div>
-              <strong>3</strong>
-              <span>Recurring UX gaps</span>
-            </div>
-          </div>
           <p>
-            We began with students and startup practitioners familiar with model
-            deployment, then interviewed three people at Red Hat. The RHOAI
-            interviews made the product-specific problems clearer: silent or
+            I interviewed ML practitioners and engineering leaders about moving
+            models from local environments into OpenShift AI. Three issues kept
+            coming up. Teams faced silent or
             confusing failures, unexplained terminology, and a choice between
             rigid presets and manual setup.
           </p>
@@ -882,7 +867,7 @@ export function RedHatCaseStudy() {
           </p>
           <div className="redhat-credits">
             <p>
-              <strong>Team:</strong> Josiah deGrasse — UX Designer; Nancy Yang —
+              <strong>Team:</strong> Josiah deGrasse — Product Designer; Nancy Yang —
               Client Liaison & UX Designer; Christie Hao — Project Manager & UX
               Writer; Joey Marmo and Marlon Ward — UX Researchers.
             </p>

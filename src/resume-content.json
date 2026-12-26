@@ -1,8 +1,8 @@
 {
   "name": "Josiah deGrasse",
   "title": "AI Engineer · Human Factors",
-  "summary": "I build AI-assisted products that connect evidence, explain decisions, and keep people in control. My work combines Human Factors, product design, and implementation with AI development tools.",
-  "email": "Josiah.deGrasse@tufts.edu",
+  "summary": "I build AI tools for food scientists at New Food Innovation and evaluate language model safety at Frontier Design Group. My background in Human Factors Engineering shapes how I test both systems and interfaces.",
+  "email": "Josiahdegrasse@gmail.com",
   "linkedin": "https://www.linkedin.com/in/josiahdegrasse",
   "education": {
     "school": "Tufts University",
@@ -11,47 +11,56 @@
   },
   "experience": [
     {
+      "organization": "Frontier Design Group",
+      "role": "LLM Expert · AI Red Teaming",
+      "dates": "Nov 2026 – Present",
+      "context": "Remote",
+      "bullets": [
+        "Work with domain specialists to evaluate the safety and capabilities of frontier language models.",
+        "Design multi-turn adversarial evaluations and prompt chains to test model behavior across complex tasks.",
+        "Turn safety criteria into repeatable tests with automated validation and feedback loops."
+      ]
+    },
+    {
       "organization": "New Food Innovation",
       "role": "AI Product Engineer",
       "dates": "Jan 2026 - Present",
-      "context": "Product development, Human Factors, and AI-assisted decision workflows.",
+      "context": "Sheffield, United Kingdom",
       "bullets": [
-        "Hired by the project sponsor to develop a Tufts capstone into a working sensory-intelligence platform for food-development teams.",
-        "Designed a connected journey across instrument evidence, sensory studies, insights, product decisions, concept testing, and reports.",
-        "Translated complex methodology into an explainable GO / TWEAK / STOP decision framework with evidence context and explicit human review.",
-        "Shaped role-specific workflows and reviewable AI assistance; used AI development tools to prototype and iterate on the working product."
+        "Hired from the Tufts capstone team to lead technical product work on site in the UK. Presented the platform to US and UK customers and investors.",
+        "Built a multi-tenant platform that detects uploaded taste parameters and connects comparative graphs, instrument data, sensory studies, panel feedback and concept testing.",
+        "Designed a decision engine that flags conflicting evidence and requires human approval for GO, TWEAK or STOP recommendations.",
+        "Built a retrieval-augmented generation (RAG) server that cites 200+ published papers and internal sources for PDF and Excel reports generated with the OpenAI API.",
+        "Conducted applied cognitive task analysis and think-aloud studies with R&D professionals and PhD students. Participants completed all study tasks. Shipped five improvements based on the findings.",
+        "Deployed to two clients and a university partner. Supported two sales conversations. Built with React, TypeScript and Supabase/PostgreSQL, with row-level security, CI/CD, schema checks and 750+ automated tests."
       ]
     },
     {
       "organization": "Red Hat OpenShift AI",
-      "role": "UX Designer - Senior Capstone",
+      "role": "Product Designer · Senior Capstone",
       "dates": "Jan - May 2026",
       "bullets": [
-        "Translated 8 discovery interviews into 3 deployment UX priorities as part of a five-person Tufts team.",
-        "Designed Figma Make prototypes for deployment diagnostics, YAML review, and editable hardware presets.",
-        "Iterated AI-assisted and deterministic concepts through a 4-person test and a 5-person Red Hat stakeholder review."
-      ]
-    },
-    {
-      "organization": "Helfrich Brothers Boiler Works",
-      "role": "Mechanical Engineer",
-      "dates": "Jun - Aug 2024",
-      "bullets": [
-        "Designed production fixtures for robotic welders and CNC machinery, improving boiler-head throughput from 3 heads per 3-hour run to 8 per 45 minutes.",
-        "Created 1,000+ SolidWorks components and digital twins to support fabrication, documentation, and shop-floor decisions."
-      ]
+        "Conducted 10 discovery interviews with ML practitioners and engineering leaders to identify barriers to deploying models in the cloud.",
+        "Compared retrieval-based and deterministic assistants for troubleshooting and user trust.",
+        "Presented interactive designs for cluster configuration, compute provisioning and error recovery to executive leadership."
+      ],
+      "context": "Somerville, MA"
     }
   ],
   "skills": [
     {
-      "label": "Design & research",
-      "text": "Human Factors, UX research, task analysis, stakeholder interviews, journey mapping, information architecture, interaction design, prototyping, usability testing, Figma."
+      "label": "Engineering",
+      "text": "React, TypeScript, Python, FastAPI, Node.js, Supabase, PostgreSQL, SQL, Git and APIs."
     },
     {
-      "label": "AI & making",
-      "text": "Human-in-the-loop design, evidence-based decision support, AI-assisted prototyping, data visualization, SolidWorks, CAD, 3D printing."
+      "label": "AI & research",
+      "text": "LLM evaluation, AI red teaming, RAG, applied cognitive task analysis, usability testing and RStudio."
+    },
+    {
+      "label": "Design & tools",
+      "text": "Figma, SolidWorks, ZWCAD, AutoCAD, 3D printing, Microsoft Word and Excel."
     }
   ],
-  "community": "Tufts men's lacrosse: contributed to three consecutive NCAA Division III national championships; founded a weekly team newspaper. Volunteer youth coach in Ridgefield and with Bronx Lacrosse.",
-  "interests": "Coffee, lacrosse, sewing, surfing/snowboarding, and cheese."
+  "community": "I played on the Tufts men’s lacrosse team through three consecutive NCAA Division III national championships (2024–2026). I founded our weekly team newspaper and led a mental health initiative that connected athletes with peer support and campus resources.",
+  "interests": "I enjoy sewing, baking sourdough, snowboarding, surfing and backgammon."
 }

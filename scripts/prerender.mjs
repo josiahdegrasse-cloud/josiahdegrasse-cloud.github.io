@@ -45,7 +45,7 @@ try {
       cases.RedHatCaseStudy,
       {},
       "Red Hat OpenShift AI — Making deployments easier to debug — Josiah deGrasse",
-      "A Tufts capstone with Red Hat: eight discovery interviews, two feedback rounds, and prototypes for diagnostics, YAML review, and editable hardware presets.",
+      "A Tufts capstone with Red Hat: ten discovery interviews, two feedback rounds, and prototypes for diagnostics, YAML review, and editable hardware presets.",
       "/images/red-hat/capstone-diagnostics.png",
     ],
     [
@@ -53,7 +53,7 @@ try {
       other.AboutPage,
       {},
       "About Josiah — Josiah deGrasse",
-      "AI Product Engineer at New Food Innovation and Human Factors Engineering graduate from Tufts University.",
+      "AI Product Engineer at New Food Innovation, LLM Expert at Frontier Design Group and Tufts Human Factors Engineering graduate.",
       "/images/lacrosse/lacrosse-action.webp",
     ],
     [

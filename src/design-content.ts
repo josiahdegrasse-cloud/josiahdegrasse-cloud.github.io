@@ -1,7 +1,7 @@
 export const profile = {
   name: "Josiah deGrasse",
   title: "AI Engineer · Human Factors",
-  email: "Josiah.deGrasse@tufts.edu",
+  email: "Josiahdegrasse@gmail.com",
   linkedin: "https://www.linkedin.com/in/josiahdegrasse",
   github: "https://github.com/josiahdegrasse-cloud",
   origin: (
@@ -38,7 +38,7 @@ export const selectedWork = [
     subtitle: "Less friction. More control.",
     category: "UX research & prototyping",
     contribution: "UX design and prototype iteration alongside two researchers, a project manager, and another designer.",
-    status: "Eight discovery interviews and two feedback rounds informed the final prototype. Implementation remained a next step.",
+    status: "Ten discovery interviews and two feedback rounds informed the final prototype. Implementation remained a next step.",
     year: "2026",
     description:
       "When an AI deployment fails, engineers need to understand why and what to change. Our five-person Tufts team designed a workflow that connects failure diagnostics, logs, and reviewable fixes inside OpenShift AI.",

@@ -19,9 +19,7 @@ export function AboutPage() {
           <h1>About me.</h1>
           <div className="about-intro">
             <p>
-              I’m an AI Product Engineer at New Food Innovation and a Human
-              Factors Engineering graduate from Tufts. I design interfaces,
-              write code, and test products with the people who use them.
+              {resume.summary}
             </p>
             <p>
               My work includes research tools for food scientists, AI deployment
@@ -51,12 +49,10 @@ export function AboutPage() {
               </p>
             </div>
             <div>
-              <span>03 / Tools & practice</span>
-              <h2>Design & development</h2>
+              <span>03 / Frontier Design Group</span>
+              <h2>LLM Expert · AI Red Teaming</h2>
               <p>
-                Figma for interfaces and prototypes. React, TypeScript, and AI
-                development tools for implementation. SolidWorks for physical
-                design.
+                I work with domain specialists to turn safety requirements into multi-turn tests and automated checks for language models.
               </p>
             </div>
           </div>
@@ -76,12 +72,10 @@ export function AboutPage() {
           <div>
             <h2>Outside work</h2>
             <p>
-              I played lacrosse at Tufts and now coach younger players. I also
-              helped start the team newspaper.
+              {resume.community}
             </p>
             <p>
-              Interests: coffee, lacrosse, sewing, surfing/snowboarding, and
-              cheese.
+              {resume.interests}
             </p>
             <a className="text-link" href={sitePath("/work/lacrosse")}>
               Lacrosse head project <ArrowUpRight size={18} />
@@ -254,7 +248,7 @@ export function ResumePage() {
           <a
             className="text-link"
             href={sitePath("/josiah-degrasse-design-resume.pdf")}
-            download
+            download="Josiah deGrasse Resume AI.pdf"
           >
             Download PDF <ArrowUpRight size={18} />
           </a>

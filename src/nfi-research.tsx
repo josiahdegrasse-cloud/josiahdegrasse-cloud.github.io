@@ -8,7 +8,7 @@ export function NfiResearch() {
     <section className="implementation-note nfi-evaluation" id="rag-testing" aria-labelledby="rag-testing-heading">
       <p className="eyebrow">Research update · November 2026</p>
       <h2 id="rag-testing-heading">Better answers start before the prompt.</h2>
-      <p>Testing exposed scrambled PDF reading order and incorrect section labels. I directed fixes to extraction, headings and table handling, then compared recursive and semantic chunking. In a single-paper pilot, recursive retrieval ranked evidence better on several measures; semantic retrieval covered slightly more.</p>
+      <p>I built a research server that draws on 200+ published papers and internal sources to cite evidence in PDF and Excel reports. Testing exposed scrambled PDF reading order and incorrect section labels. I directed fixes to extraction, headings and table handling, then compared recursive and semantic chunking. In a single-paper pilot, recursive retrieval ranked evidence better on several measures; semantic retrieval covered slightly more.</p>
       <p className="nfi-evaluation-method">Single-paper research pilot · 18 answerable questions · assistant-checked labels awaiting human review. Retrieval coverage is not answer accuracy.</p>
       <div className="nfi-research-flow" aria-label="Evidence pipeline">
         {["Read the PDF in order", "Preserve sections + pages", "Retrieve prose + tables", "Measure evidence coverage"].map((step, i) => <div key={step}><span>0{i + 1}</span><strong>{step}</strong></div>)}
