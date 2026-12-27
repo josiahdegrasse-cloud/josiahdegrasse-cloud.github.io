@@ -5,27 +5,52 @@ import { ObjectGallery } from "./design-objects";
 import { HeadTapCover } from "./headtap-cover";
 import "./home.css";
 import { useState } from "react";
-import { LayoutGrid, List } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, LayoutGrid, List } from "lucide-react";
+
+const covers: Record<string, string> = {
+  nfi: "/images/nfi/nfi-overview-desktop.webp",
+  "red-hat": redHatProject.cover,
+  headtap: "/images/headtap/headtap-discovery.jpg",
+};
+
+function ProjectStack() {
+  const [index, setIndex] = useState(0);
+  const count = selectedWork.length;
+  const active = selectedWork[index];
+  const href = sitePath(`/work/${active.id}`);
+  const step = (by: number) => setIndex(i => (i + by + count) % count);
+  return (
+    <div role="group" aria-label="Featured projects">
+      <a className="folio-stack" href={href} aria-label={`Open ${active.title}`}>
+        {selectedWork.map((project, i) => (
+          <img key={project.id} src={sitePath(covers[project.id])} alt=""
+            data-layer={(i - index + count) % count} />
+        ))}
+      </a>
+      <div className="folio-controls">
+        <a href={href} aria-live="polite" aria-atomic="true">
+          <span>{active.number} / {String(count).padStart(2, "0")}</span>
+          {active.title} <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+        <button aria-label="Previous project" onClick={() => step(-1)}><ArrowLeft size={20} /></button>
+        <button aria-label="Next project" onClick={() => step(1)}><ArrowRight size={20} /></button>
+      </div>
+    </div>
+  );
+}
 
 export function DesignHome() {
-  const [list, setList] = useState(false);
+  const [list, setList] = useState(true);
   return (
     <Layout>
       <div className="container portfolio-home">
         <section className="home-intro" aria-labelledby="home-title">
           <div>
-            <p className="eyebrow">AI engineering &amp; human factors</p>
-            <h1 id="home-title">I design &amp; build<br/><em>AI products.</em></h1>
+            <h1 id="home-title">Human factors<br /><em>meets AI.</em></h1>
             <p className="intro-bio">I’m Josiah. I build research tools at New Food Innovation and test language model safety at Frontier Design Group.</p>
-            <div className="intro-actions">
-              <a href="#work">Explore work</a>
-              <a href="#objects-heading">Physical design</a>
-            </div>
+            <a className="work-jump" href="#work">Selected work <ArrowDown size={18} /></a>
           </div>
-          <a className="draft" href={sitePath("/work/lacrosse")} aria-label="Explore the lacrosse head CAD project">
-            <img src={sitePath("/images/objects/lacrosse-source.png")} width="640" height="480" alt="SolidWorks model of a lacrosse head"/>
-            <span>SolidWorks study</span><span>Lacrosse head</span>
-          </a>
+          <ProjectStack />
         </section>
         <section
           id="work"

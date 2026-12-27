@@ -25,10 +25,7 @@ export function Navigation({ page = "work" }: { page?: string }) {
             href={sitePath("/")}
             aria-label="Josiah deGrasse, home"
           >
-            Josiah deGrasse
-            <span className="wordmark-dot" aria-hidden="true">
-              .
-            </span>
+            <span aria-hidden="true">✽</span> Josiah deGrasse
           </a>
           <button
             className="menu-button"
@@ -68,7 +65,7 @@ export function Navigation({ page = "work" }: { page?: string }) {
               href="#contact"
               onClick={() => setOpen(false)}
             >
-              Let’s talk
+              Contact <ArrowUpRight size={16} />
             </a>
           </nav>
         </div>

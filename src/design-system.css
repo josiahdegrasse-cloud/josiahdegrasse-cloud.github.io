@@ -41,13 +41,13 @@
   src: url("/fonts/instrument-serif-400-normal.ttf") format("truetype");
 }
 :root {
-  --paper: #fbf7ef;
-  --ink: #29251f;
-  --muted: #6b6258;
-  --line: #ded6ca;
-  --accent: #ff6a00;
-  --accent-ink: #bd3f00;
-  --soft: #f2ebdf;
+  --paper: #fffaf0;
+  --ink: #42152a;
+  --muted: #644052;
+  --line: #42152a3d;
+  --accent: #93204f;
+  --accent-ink: #832148;
+  --soft: #f8e6db;
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
   --s1: 0.5rem;
