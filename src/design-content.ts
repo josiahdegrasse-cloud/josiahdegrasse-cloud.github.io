@@ -55,6 +55,16 @@ export const selectedWork = [
     description:
       "Finding a show should start with your music taste, then narrow by the details that make going possible. I created HeadTap to connect listener profiles with concert recommendations, match explanations, and a saved shortlist.",
   },
+  {
+    id: "notch-studio",
+    number: "04",
+    title: "Notch Studio",
+    category: "Garment design software",
+    year: "In progress",
+    image: "/images/notch-studio/Split.jpg",
+    alt: "Notch Studio showing a camp shirt on a mannequin beside its five pattern pieces.",
+    description: "A sewing workspace that connects garment measurements, flat drawings, pattern pieces and a 3D fit preview.",
+  },
 ];
 export const secondaryWork = [
   {

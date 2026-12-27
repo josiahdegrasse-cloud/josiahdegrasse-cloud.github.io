@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { sitePath } from "./site-path";
 import {
   Layout,
@@ -23,7 +24,7 @@ export function AboutPage() {
             </p>
             <p>
               My work includes research tools for food scientists, AI deployment
-              workflows with Red Hat, and HeadTap, a music discovery app.
+              workflows with Red Hat, HeadTap for concert discovery, and <a className="text-link" href={sitePath("/work/notch-studio")}>Notch Studio</a> for sewing patterns.
             </p>
           </div>
         </header>
@@ -101,6 +102,27 @@ const experiments: Record<
     caption?: string;
   }
 > = {
+  "notch-studio": {
+    title: "Notch Studio",
+    subtitle: "From sketch to sewing pattern.",
+    category: "Garment design software",
+    role: "Product design & development",
+    date: "In progress",
+    sections: [
+      {
+        title: "What changes when I drop a shoulder?",
+        body: "I sew, and one of the hardest things to judge from a drawing is how an edit will affect the pieces I cut. I’m building Notch Studio so I can start with a garment, adjust its shape and inspect the pattern before committing fabric.",
+      },
+      {
+        title: "Two adjustments, one shirt.",
+        body: "For this camp shirt I dropped the shoulder 2 cm and added 4 cm around the armhole. The armhole went from 41.04 to 45.04 cm, while the sleeve opening stayed at 37.33 cm. Keeping those controls separate lets me change the fit at the shoulder without widening the end of the sleeve.",
+      },
+      {
+        title: "What the preview can tell me.",
+        body: "The flat drawing shows the silhouette. The pattern shows where the seams meet. The mannequin gives me a first look at how the shirt hangs. I’d still sew a test garment and check the wearer’s range of motion before cutting the final fabric.",
+      },
+    ],
+  },
   headtap: {
     title: "HeadTap",
     subtitle: "The next show starts with what you already love.",
@@ -173,6 +195,34 @@ const experiments: Record<
     ],
   },
 };
+function ShirtComparison() {
+  const [mode, setMode] = useState("Split");
+  const [edited, setEdited] = useState(false);
+  return (
+    <div className="shirt-study">
+      <div className="shirt-controls">
+        <div role="group" aria-label="Garment view">
+          {["Flat", "Pattern", "Split"].map(view =>
+            <button key={view} aria-pressed={mode === view} onClick={() => setMode(view)}>
+              {view === "Split" ? "3D + pattern" : view}
+            </button>
+          )}
+        </div>
+        <div role="group" aria-label="Shirt cut">
+          <button aria-pressed={!edited} onClick={() => setEdited(false)}>Original</button>
+          <button aria-pressed={edited} onClick={() => setEdited(true)}>Dropped shoulder</button>
+        </div>
+      </div>
+      <ImageFigure
+        src={sitePath(`/images/notch-studio/${edited ? "drop" : ""}${mode}.jpg`)}
+        width={1440} height={960} priority
+        alt={`${edited ? "Dropped-shoulder" : "Original"} camp shirt, ${mode === "Split" ? "3D mannequin beside five pattern pieces" : mode === "Flat" ? "front and back drawings" : "five pattern pieces with seam lines"}`}
+        caption={<span aria-live="polite">Notch Studio screenshot · {edited ? "2 cm shoulder drop · 45.04 cm armhole" : "Original shoulder · 41.04 cm armhole"}</span>}
+      />
+    </div>
+  );
+}
+
 export function SecondaryProject({ id }: { id: string }) {
   const p = experiments[id];
   if (!p) return <NotFound />;
@@ -184,7 +234,7 @@ export function SecondaryProject({ id }: { id: string }) {
         </a>
         <header className="case-hero">
           <p className="eyebrow">
-            {id === "headtap" ? "Selected work" : "Other things I’ve made"} /{" "}
+            {id === "headtap" || id === "notch-studio" ? "Selected work" : "Other things I’ve made"} /{" "}
             {p.category}
           </p>
           <h1>
@@ -198,6 +248,7 @@ export function SecondaryProject({ id }: { id: string }) {
             ]}
           />
         </header>
+        {id === "notch-studio" && <ShirtComparison />}
         {p.image && (
           <ImageFigure
             src={sitePath(p.image)}
@@ -213,10 +264,16 @@ export function SecondaryProject({ id }: { id: string }) {
             key={s.title}
             id={`story-${i}`}
             number={`0${i + 1}`}
-            label={["Context", "The work", "What stayed with me"][i]}
+            label={id === "notch-studio" ? ["The problem", "Pattern edit", "Fit check"][i] : ["Context", "The work", "What stayed with me"][i]}
             title={s.title}
           >
             <p>{s.body}</p>
+            {id === "notch-studio" && i === 0 && (
+              <ImageFigure src={sitePath("/images/notch-studio/library.jpg")}
+                width={1440} height={960}
+                alt="Notch Studio pattern library with illustrated jeans, jackets and coats."
+                caption="The library includes 27 starting patterns. I can filter by garment type or search by name." />
+            )}
             {id === "headtap" && i === 1 && (
               <ImageFigure
                 src={sitePath("/images/headtap/headtap-recommendations-fresh.jpg")}

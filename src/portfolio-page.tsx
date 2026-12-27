@@ -21,6 +21,10 @@ const titles: Record<string, [string, string]> = {
     "Red Hat OpenShift AI — Making deployments easier to debug",
     "A Tufts capstone with Red Hat: ten discovery interviews, two feedback rounds, and prototypes for diagnostics, YAML review, and editable hardware presets.",
   ],
+  "notch-studio": [
+    "Notch Studio",
+    "Follow a camp shirt from a flat drawing to a sewing pattern and 3D preview in Notch Studio.",
+  ],
   headtap: [
     "HeadTap — Music discovery",
     "Designing discovery around listening taste, time, and place.",
@@ -100,7 +104,7 @@ export function PortfolioPage() {
     setMeta("name", "twitter:title", document.title);
     setMeta("name", "twitter:description", description);
     const image =
-      key === "nfi"
+      key === "notch-studio" ? "/images/notch-studio/Split.jpg" : key === "nfi"
         ? "/images/nfi/nfi-signin-supplied.png"
         : key === "red-hat"
           ? "/images/red-hat/capstone-diagnostics.png"
@@ -127,7 +131,7 @@ export function PortfolioPage() {
   if (project === "nfi") return <NfiCaseStudy />;
   if (project === "red-hat") return <RedHatCaseStudy />;
   if (project === "lacrosse") return <ObjectCaseStudy />;
-  if (project && ["headtap", "helfrich"].includes(project))
+  if (project && ["headtap", "helfrich", "notch-studio"].includes(project))
     return <SecondaryProject id={project} />;
   if (home) return <DesignHome />;
   if (about) return <AboutPage />;

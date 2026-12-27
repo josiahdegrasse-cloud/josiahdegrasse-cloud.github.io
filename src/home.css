@@ -217,3 +217,11 @@
 @media(max-width:380px){
   .folio-controls span { display:block }
 }
+
+/* Keep three covers visible as the selection cycles through four projects. */
+.folio-stack [data-layer="3"] { display:none }
+@media(min-width:951px) {
+  .featured-work:not(.is-list) { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:36px }
+}
+.notch-cover { background:#e4ebee; border-radius:12px }
+.notch-cover img { border-radius:7px; box-shadow:0 14px 32px #152b4226 }

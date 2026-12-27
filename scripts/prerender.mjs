@@ -64,6 +64,14 @@ try {
       "AI Engineer · Human Factors",
     ],
     [
+      "/work/notch-studio",
+      other.SecondaryProject,
+      { id: "notch-studio" },
+      "Notch Studio — Josiah deGrasse",
+      "Follow a camp shirt from a flat drawing to a sewing pattern and 3D preview in Notch Studio.",
+      "/images/notch-studio/Split.jpg",
+    ],
+    [
       "/work/headtap",
       other.SecondaryProject,
       { id: "headtap" },
@@ -126,7 +134,7 @@ try {
     ["/play", "/"],
     ["/portfolio/play", "/"],
     ["/portfolio/about", "/about"],
-    ...["nfi", "red-hat", "headtap", "lacrosse", "helfrich"].map((id) => [
+    ...["nfi", "red-hat", "headtap", "notch-studio", "lacrosse", "helfrich"].map((id) => [
       `/portfolio/projects/${id}`,
       `/work/${id}`,
     ]),

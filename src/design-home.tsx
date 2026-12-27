@@ -10,6 +10,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, LayoutGrid, List } from "lucide-react
 const covers: Record<string, string> = {
   nfi: "/images/nfi/nfi-overview-desktop.webp",
   "red-hat": redHatProject.cover,
+  "notch-studio": "/images/notch-studio/Split.jpg",
   headtap: "/images/headtap/headtap-discovery.jpg",
 };
 
@@ -73,6 +74,10 @@ export function DesignHome() {
               <div className="work-card-visual">
                 {project.id === "headtap" ? (
                   <HeadTapCover />
+                ) : project.id === "notch-studio" ? (
+                  <div className="notch-cover">
+                    <img src={sitePath(covers[project.id])} alt={project.alt} width={1440} height={960} />
+                  </div>
                 ) : project.image ? (
                   <div className="nfi-project-stage">
                     <div className="project-screen-pair">
@@ -114,6 +119,7 @@ export function DesignHome() {
                 <h3>{project.title}</h3>
                 <p>{project.id === "nfi" ? "A sensory research platform deployed to two clients and a university partner." :
                   project.id === "red-hat" ? "Ten interviews informed a prototype for diagnosing failed AI deployments." :
+                  project.id === "notch-studio" ? project.description :
                   "A concert finder that shows how each recommendation connects to your music taste."}</p>
               </div>
               <span className="project-action">View project</span>
@@ -135,7 +141,7 @@ export function DesignHome() {
                 href={sitePath(`/work/${p.id}`)}
                 key={p.id}
               >
-                <span className="folio">0{i + 4}</span>
+                <span className="folio">0{i + selectedWork.length + 1}</span>
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
                 <ArrowUpRight size={22} />

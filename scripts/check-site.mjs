@@ -21,6 +21,7 @@ const routes = [
   "/about",
   "/resume",
   "/work/headtap",
+  "/work/notch-studio",
   "/work/lacrosse",
   "/work/helfrich",
 ];
