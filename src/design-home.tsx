@@ -70,7 +70,7 @@ export function DesignHome() {
               className={`work-card work-card-${project.id}`}
               key={project.id}
             >
-              <a aria-label={`View project · ${project.title}`} className="project-link" href={sitePath(`/work/${project.id}`)}>
+              <a aria-label={`${project.id === "notch-studio" ? "Explore features" : "View project"} · ${project.title}`} className="project-link" href={sitePath(`/work/${project.id}`)}>
               <div className="work-card-visual">
                 {project.id === "headtap" ? (
                   <HeadTapCover />
@@ -122,7 +122,7 @@ export function DesignHome() {
                   project.id === "notch-studio" ? project.description :
                   "A concert finder that shows how each recommendation connects to your music taste."}</p>
               </div>
-              <span className="project-action">View project</span>
+              <span className="project-action">{project.id === "notch-studio" ? "Explore features" : "View project"}</span>
               </a>
             </article>
           ))}

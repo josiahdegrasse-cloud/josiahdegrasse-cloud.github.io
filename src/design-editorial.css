@@ -462,10 +462,28 @@
   .design-site:has(.home-intro) { background-size:100% calc(620px + 68vw) }
 }
 
-.shirt-study { max-width:1000px; margin:0 auto 54px }
-.shirt-study .image-figure { max-width:100%; margin-block:0 }
-.shirt-controls,.shirt-controls div { display:flex; flex-wrap:wrap; gap:6px }
-.shirt-controls { justify-content:space-between; margin-bottom:16px; gap:12px }
+.studio-showcase {
+  display:grid;
+  grid-template-columns:minmax(300px,1fr) minmax(0,2.25fr);
+  align-items:center;
+  gap:clamp(32px,5vw,84px);
+  padding-block:clamp(24px,4vw,64px) 76px;
+}
+.studio-showcase .image-figure { margin:0; min-width:0 }
+.studio-showcase .figure-button { border-radius:12px; box-shadow:0 16px 52px #42152a1a }
+.studio-panel h1 { font:400 clamp(3rem,5vw,5.4rem)/1 var(--serif); margin:24px 0 16px }
+.studio-panel p { max-width:42ch }
+.studio-panel fieldset { margin-top:24px; min-width:0 }
+.studio-panel fieldset:disabled { opacity:.55 }
+.studio-panel legend { font-weight:600; margin-bottom:8px }
+.shirt-controls { display:flex; flex-wrap:wrap; gap:6px }
+.studio-panel fieldset:first-of-type .shirt-controls { display:grid; grid-template-columns:1fr 1fr }
+@media(max-width:950px) {
+  .studio-showcase { grid-template-columns:1fr; gap:24px; padding-block:12px 40px }
+  .studio-panel h1 { margin:12px 0 }
+  .studio-panel fieldset { margin-top:14px }
+  .studio-panel .shirt-controls button { padding-inline:9px; font-size:.875rem }
+}
 .shirt-controls button {
   border-radius:32px;
   border:1px solid var(--line);
@@ -474,5 +492,6 @@
   min-height:44px;
   cursor:pointer;
 }
-.shirt-controls button:hover { border-color:var(--ink) }
+.shirt-controls button:disabled { cursor:default }
+.shirt-controls button:enabled:hover { border-color:var(--ink) }
 .shirt-controls button[aria-pressed=true] { background:var(--ink); color:var(--paper) }
