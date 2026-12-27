@@ -7,25 +7,6 @@ import "./home.css";
 import { useState } from "react";
 import { LayoutGrid, List } from "lucide-react";
 
-// A static loft of elliptical sections around a three-lobed curve.
-function LoopStudy() {
-  const rings = Array.from({ length: 128 }, (_, i) => {
-    const t = i * Math.PI / 64;
-    const radius = 119 + 41 * Math.cos(3*t);
-    const x = 248 + radius * Math.cos(2*t);
-    const y = 210 + radius * Math.sin(2*t);
-    const depth = Math.sin(3*t);
-    return {x, y, depth, angle: 2*t*180/Math.PI + 35*Math.cos(3*t)};
-  });
-  return <svg className="loop-study" viewBox="0 0 520 430" aria-hidden="true">
-    <g transform="translate(12 0) rotate(-18 248 210)" stroke="#cd490e" strokeWidth="1.6">
-      {rings.sort((a,b)=>a.depth-b.depth).map(({x,y,depth,angle},i) =>
-        <ellipse key={i} cx={x} cy={y} rx={61+depth*6} ry={24+13*Math.cos(angle*Math.PI/60)}
-          transform={`rotate(${angle} ${x} ${y})`} fill="#ffecd7" fillOpacity=".21" />)}
-    </g>
-  </svg>;
-}
-
 export function DesignHome() {
   const [list, setList] = useState(false);
   return (
@@ -41,7 +22,10 @@ export function DesignHome() {
               <a href="#objects-heading">Physical design</a>
             </div>
           </div>
-          <LoopStudy />
+          <a className="draft" href={sitePath("/work/lacrosse")} aria-label="Explore the lacrosse head CAD project">
+            <img src={sitePath("/images/objects/lacrosse-source.png")} width="640" height="480" alt="SolidWorks model of a lacrosse head"/>
+            <span>SolidWorks study</span><span>Lacrosse head</span>
+          </a>
         </section>
         <section
           id="work"
@@ -103,9 +87,9 @@ export function DesignHome() {
               <div className="project-info">
                 <p className="project-meta">{project.category} · {project.year}</p>
                 <h3>{project.title}</h3>
-                <p>{project.id === "nfi" ? "Helping food scientists compare prototypes and trace decisions back to sensory data." :
-                  project.id === "red-hat" ? "A team prototype for diagnosing failed AI deployments and reviewing fixes in OpenShift." :
-                  "A concert discovery app that explains why a show fits your listening habits."}</p>
+                <p>{project.id === "nfi" ? "A sensory research platform deployed to two clients and a university partner." :
+                  project.id === "red-hat" ? "Ten interviews informed a prototype for diagnosing failed AI deployments." :
+                  "A concert finder that shows how each recommendation connects to your music taste."}</p>
               </div>
               <span className="project-action">View project</span>
               </a>

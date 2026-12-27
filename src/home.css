@@ -115,17 +115,10 @@
   .navigation a.nav-contact { border:1px solid var(--ink); padding:0 22px; border-radius:32px }
   .navigation a.nav-contact:hover { background:var(--ink); color:white }
 }
-.home-intro { display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:4%; padding:clamp(42px,5vw,80px) 0 }
-.home-intro p.eyebrow { font-size:.875rem; color:var(--accent-ink); font-weight:600; letter-spacing:.08em }
-.design-site .home-intro h1 { font:500 min(6.6vw,6.2rem)/.99 var(--sans); letter-spacing:-.075em; margin:26px 0 }
-.home-intro h1 em { color:var(--accent-ink); font-size:1.19em; letter-spacing:-.035em }
 .intro-bio { max-width:46ch; font-size:clamp(1rem,1.38vw,1.1875rem); line-height:1.55 }
-.loop-study { width:100%; overflow:visible; background:radial-gradient(closest-side,#ffb06638,transparent) }
 .intro-actions,.view-choice,.view-choice button,.work-heading { display:flex; align-items:center }
 .intro-actions { gap:24px; margin-top:28px; flex-wrap:wrap }
 .intro-actions a,.project-action { font-size:1rem; font-weight:550; white-space:nowrap }
-.intro-actions a:first-child { background:var(--ink); color:white; padding:13px 25px; border-radius:30px }
-.intro-actions a:first-child:hover { background:var(--accent-ink) }
 .intro-actions a:last-child,.project-action { border-bottom:1px solid var(--accent-ink) }
 .work-heading { justify-content:space-between; padding:28px 0; border-top:1px solid var(--line); gap:14px; flex-wrap:wrap }
 .work-heading h2 { font:500 clamp(1.75rem,3vw,2.75rem)/1.1 var(--sans); letter-spacing:-.055em }
@@ -159,15 +152,8 @@
   .project-action { justify-self:start }
 }
 @media(max-width:700px){
-  .home-intro { grid-template-columns:70% 30%; gap:0; padding-top:36px }
-  .home-intro > div { display:contents }
-  .home-intro :is(.eyebrow,.intro-bio,.intro-actions) { grid-column:1/-1 }
-  .design-site .home-intro h1 { font-size:min(9vw,4rem); margin:24px 0 32px }
-  .loop-study { grid-column:2; grid-row:2; width:100% }
-  .home-intro p.eyebrow { font-size:.8rem }
   .intro-actions { gap:14px }
   .intro-actions a { font-size:.9375rem }
-  .intro-actions a:first-child { padding:12px 18px }
   .featured-work:not(.is-list) .project-link { display:flex; gap:14px }
   .featured-work { row-gap:36px; margin-bottom:46px }
   .is-list .project-link { grid-template-columns:1fr; gap:12px; padding:20px 0 0 }
@@ -177,4 +163,77 @@
 }
 @media(max-width:440px){
   .view-choice button { font-size:0; gap:0 }
+}
+
+/* Field manual */
+.design-site {
+  --ink:#102f28;
+  --soft:#e9ede4;
+  --muted:#475d54;
+  --accent-ink:#ae3a10;
+  --line:#cbd2c6;
+}
+.design-site .site-header, .design-site .site-footer {
+  background:#0d3029;
+  color:#fff9e9;
+  --ink:#fff9e9;
+  --muted:#c8d9cf;
+  --accent-ink:#ff9961;
+  --line:#ffffff38;
+}
+.design-site .site-header { border-bottom:1px solid #ffffff29 }
+.design-site .navigation .nav-contact { background:#ff9558; color:#112c24; border:none; font-weight:600 }
+.design-site .navigation .nav-contact:hover { background:#ffbc8c; color:#112c24 }
+.design-site .wordmark::before { content:"✳"; display:inline-block; color:#ff9558; font-size:1.55rem; vertical-align:middle; margin-right:.45em }
+.home-intro {
+  display:grid; grid-template-columns:1.08fr 1fr; align-items:center; gap:3%;
+  padding:clamp(36px,4vw,60px) 0;
+  color:var(--paper); background:#0d3029;
+  box-shadow:0 0 0 100vmax #0d3029;
+  clip-path:inset(0 -100vmax);
+}
+.home-intro p.eyebrow,.draft span,.project-info p.project-meta {
+  font:600 .8125rem/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.06em;
+}
+.home-intro p.eyebrow { color:#ffac76 }
+.design-site .home-intro h1 { font:550 min(6.25vw,5.85rem)/1 var(--sans); letter-spacing:-.07em; margin:24px 0 }
+.home-intro h1 em { color:#ff9859; font-size:1.19em; letter-spacing:-.035em }
+.home-intro .intro-bio { color:#dae6dd }
+.intro-actions a:first-child { background:#ff9558; color:#102f28; padding:13px 24px; border-radius:8px }
+.intro-actions a:first-child:hover { background:#ffbb87 }
+.intro-actions a:last-child { border-color:#ff9558 }
+.intro-actions a:last-child:hover { color:#ffb481 }
+.draft {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  position:relative; aspect-ratio:1.32; isolation:isolate; overflow:hidden;
+  background:linear-gradient(#91b5a31c 1px,transparent 1px),linear-gradient(90deg,#91b5a31c 1px,transparent 1px);
+  background-color:#0d3029; background-size:8.333% 11.111%; border:1px solid #91b5a32b;
+}
+.draft img { position:absolute; width:135%; max-width:none; left:-22%; top:-15%; filter:invert(1) grayscale(1) contrast(1.6) brightness(1.8); mix-blend-mode:screen; pointer-events:none }
+.draft::before,.draft::after { content:"+"; position:absolute; top:0; color:#ff9558; font:24px/1 monospace; transform:none }
+.draft::after { right:0 }
+.draft span { background:#0d3029; color:#ffb885; padding:6px 10px; z-index:1 }
+.draft:hover { border-color:#ff9958 }
+.featured-work .work-heading { border:0; padding:36px 0 26px }
+.work-card-visual .nfi-project-stage { background:linear-gradient(145deg,#a9cab7,#659f89) }
+.work-card-visual .redhat-project-stage { background:linear-gradient(145deg,#ff987a,#ce4637) }
+.work-card-visual .headtap-cover { background:linear-gradient(145deg,#ffdb8d,#ff974d) }
+.work-card-visual > div { border:1px solid #102f281c }
+.project-link:hover .work-card-visual { outline:2px solid var(--ink); outline-offset:4px; border-radius:12px }
+@media(max-width:950px){
+  .home-intro { grid-template-columns:1.2fr 1fr; gap:5% }
+  .draft span { font-size:.75rem; padding:4px }
+  .featured-work .work-heading { padding-bottom:0 }
+}
+@media(max-width:700px){
+  .design-site .navigation { background:#0d3029 }
+  .design-site .navigation .nav-contact { background:transparent; color:#ffac76 }
+  .home-intro { grid-template-columns:1fr; gap:26px; padding:32px 0 }
+  .design-site .home-intro h1 { font-size:min(12.7vw,4.6rem); margin:18px 0 }
+  .intro-actions a:first-child { padding:12px 16px }
+  .draft { width:100%; aspect-ratio:2.1; background-size:8.333% 16.666%; overflow:hidden }
+  .draft img { width:90%; top:-20%; left:1% }
+  .draft span { font-size:.75rem }
+  .draft::before,.draft::after { transform:none }
+  .featured-work .work-heading { padding-top:26px }
 }
